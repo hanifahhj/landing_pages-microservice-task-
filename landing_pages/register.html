@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Hanifah</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+      background-size: 400% 400%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+      font-size: 28px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      border-radius: 3px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-with-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6a11cb;
+      font-size: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 2px solid #e1e1e1;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background-color: #f9f9f9;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #6a11cb;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+    }
+
+    .password-strength {
+      margin-top: 5px;
+      height: 5px;
+      border-radius: 5px;
+      background: #f0f0f0;
+      overflow: hidden;
+    }
+
+    .password-strength-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 5px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .password-requirements {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .requirement {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .requirement i {
+      margin-right: 5px;
+      font-size: 10px;
+    }
+
+    .requirement.valid {
+      color: #4CAF50;
+    }
+
+    .requirement.valid i {
+      color: #4CAF50;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #2575fc, #6a11cb);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+
+    button:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #6a11cb;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .login-link a:hover {
+      color: #2575fc;
+      text-decoration: underline;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .terms input {
+      width: auto;
+      margin-right: 10px;
+      margin-top: 3px;
+    }
+
+    .terms a {
+      color: #6a11cb;
+      text-decoration: none;
+    }
+
+    .terms a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(20, 20);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 30px 20px;
+      }
+      
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="fullname">Nama Lengkap</label>
+        <div class="input-with-icon">
+          <i class="fas fa-user"></i>
+          <input type="text" id="fullname" placeholder="Masukkan nama lengkap" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-with-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="Masukkan email" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Buat password" required>
+        </div>
+        <div class="password-strength">
+          <div class="password-strength-bar" id="passwordStrengthBar"></div>
+        </div>
+        <div class="password-requirements">
+          <div class="requirement" id="lengthReq">
+            <i class="fas fa-circle"></i> Minimal 8 karakter
+          </div>
+          <div class="requirement" id="uppercaseReq">
+            <i class="fas fa-circle"></i> Mengandung huruf besar
+          </div>
+          <div class="requirement" id="numberReq">
+            <i class="fas fa-circle"></i> Mengandung angka
+          </div>
+          <div class="requirement" id="specialReq">
+            <i class="fas fa-circle"></i> Mengandung karakter khusus
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Konfirmasi Password</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="confirmPassword" placeholder="Konfirmasi password" required>
+        </div>
+        <div id="passwordMatch" style="font-size: 12px; margin-top: 5px;"></div>
+      </div>
+      
+      <div class="terms">
+        <input type="checkbox" id="agreeTerms" required>
+        <label for="agreeTerms">Saya setuju dengan <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan Privasi</a></label>
+      </div>
+      
+      <button type="submit">Register</button>
+      
+      <p class="login-link">Sudah punya akun? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+
+  <script>
+    // Password strength indicator
+    const passwordInput = document.getElementById('password');
+    const passwordStrengthBar = document.getElementById('passwordStrengthBar');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const passwordMatch = document.getElementById('passwordMatch');
+    
+    // Requirements elements
+    const lengthReq = document.getElementById('lengthReq');
+    const uppercaseReq = document.getElementById('uppercaseReq');
+    const numberReq = document.getElementById('numberReq');
+    const specialReq = document.getElementById('specialReq');
+    
+    passwordInput.addEventListener('input', function() {
+      const password = this.value;
+      let strength = 0;
+      
+      // Check password requirements
+      const hasMinLength = password.length >= 8;
+      const hasUppercase = /[A-Z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+      
+      // Update requirement indicators
+      updateRequirement(lengthReq, hasMinLength);
+      updateRequirement(uppercaseReq, hasUppercase);
+      updateRequirement(numberReq, hasNumber);
+      updateRequirement(specialReq, hasSpecial);
+      
+      // Calculate strength
+      if (hasMinLength) strength += 25;
+      if (hasUppercase) strength += 25;
+      if (hasNumber) strength += 25;
+      if (hasSpecial) strength += 25;
+      
+      // Update strength bar
+      passwordStrengthBar.style.width = strength + '%';
+      
+      // Update strength bar color
+      if (strength < 50) {
+        passwordStrengthBar.style.background = '#ff4757';
+      } else if (strength < 75) {
+        passwordStrengthBar.style.background = '#ffa502';
+      } else {
+        passwordStrengthBar.style.background = '#2ed573';
+      }
+    });
+    
+    // Confirm password validation
+    confirmPasswordInput.addEventListener('input', function() {
+      const password = passwordInput.value;
+      const confirmPassword = this.value;
+      
+      if (confirmPassword === '') {
+        passwordMatch.textContent = '';
+        passwordMatch.style.color = '';
+      } else if (password === confirmPassword) {
+        passwordMatch.textContent = 'Password cocok';
+        passwordMatch.style.color = '#2ed573';
+      } else {
+        passwordMatch.textContent = 'Password tidak cocok';
+        passwordMatch.style.color = '#ff4757';
+      }
+    });
+    
+    // Update requirement indicator
+    function updateRequirement(element, isValid) {
+      if (isValid) {
+        element.classList.add('valid');
+        element.innerHTML = '<i class="fas fa-check"></i> ' + element.textContent.substring(12);
+      } else {
+        element.classList.remove('valid');
+        element.innerHTML = '<i class="fas fa-circle"></i> ' + element.textContent.substring(12);
+      }
+    }
+    
+    // Form submission
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Basic validation
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+      
+      if (password !== confirmPassword) {
+        alert('Password dan konfirmasi password tidak cocok!');
+        return;
+      }
+      
+      if (!agreeTerms) {
+        alert('Anda harus menyetujui Syarat & Ketentuan!');
+        return;
+      }
+      
+      // Simulate registration success
+      alert('Registrasi berhasil! Silakan login dengan akun Anda.');
+      // In a real application, you would submit the form to a server here
+    });
+    
+    // Ripple effect for button
+    const button = document.querySelector('button');
+    button.addEventListener('click', function(e) {
+      const x = e.clientX - e.target.getBoundingClientRect().left;
+      const y = e.clientY - e.target.getBoundingClientRect().top;
+      
+      const ripple = document.createElement('span');
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      this.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    });
+  </script>
+</body>
+</html>
